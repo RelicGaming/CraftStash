@@ -15,6 +15,7 @@ container; SQLite by default, or PostgreSQL / MariaDB / MySQL; runs behind any r
 ## Features
 - **Collections** (one per craft, with an optional cover picture) hold **material types** (own unit and custom text/number/dropdown fields) which hold **items** (colour swatch, optional photo, variant, stock, price, location, low-stock level). An item can be **split across several storage places**: use or add stock at a particular place, or move some between places (CSV export shows the main location and the total).
 - **Add from a catalogue**: tick the DMC flosses (or DMC drills, Perler, Hama, Artkal beads) you own and each is added with its number, name, colour family and swatch; you enter how many and where. See [Colour catalogues](#colour-catalogues).
+- **Guided tours**: a short welcome tour on a new account's first sign-in, and a **?** button on every page that walks through that page's buttons. See [Guided tours](#guided-tours).
 - **Search everything**: one search box across every collection you own or that's shared with you, plus project names and notes.
 - Search a collection for any text or one field (`Width:150`), sort, export or **import CSV** (with a check-only mode), see the **activity** history and undo stock changes.
 - **Shopping list** across every collection you can use: out of stock, low, or short for a project. Enter what you bought (or take the suggested amounts) and restock everything in one go. Assigning more than you have is allowed and the gap lands on the list.
@@ -234,6 +235,16 @@ The **Shopping** page has two tabs: **Restock** (the shopping list) and **Wishli
 - **Bought it** asks how many and from which shop. A wish that watches an item adds to that item's stock and sets its price to what you paid. Any other wish becomes a new item in the type you pick, with its name, colour, photo and price, and "Bought … at …" in its notes. Either way it goes in the collection's activity history. The wish moves to **Show what you bought**, and **Put back on the wishlist** reopens it.
 - A wish is private to you, unless it's filed under a type: then everyone who can see that collection sees it, and people who can edit the collection can change it or buy it. Only you see which of your projects it's for, unless you share the project.
 - Wish photos are kept in the photos folder (`PHOTOS_DIR`), like item photos, and are part of backups, exports and `manage.py cleanup`. A wish keeps up to 30 shops, and an account up to 1000 wishes.
+
+## Guided tours
+The first time someone signs in, a short tour points out collections, projects, shopping, tools, search and the
+account menu. It dims the page and highlights the real buttons one at a time; use **Next** / **Back**, the arrow keys,
+or Esc to stop. If it's closed before the end it comes back at the next sign-in, until it's finished or **Don't show
+again** is chosen. Accounts that existed before the upgrade don't get it automatically.
+
+The **?** button in the top bar runs a tour of the page you're on (the home page's tour also covers the rest of the
+app). Steps for things that aren't on the page, like an empty list or a button only editors see, are skipped. What
+each person has finished is kept in their account (`users.tours`).
 
 ## Storage
 Everything is kept under `/data` by default. Each kind of file can be mapped to its own volume or host folder instead:

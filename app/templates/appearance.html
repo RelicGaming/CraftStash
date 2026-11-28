@@ -6,7 +6,7 @@
 {% set cu = cur.custom %}
 <div class="page-head"><h1>Appearance</h1></div>
 <form method="post" id="theme-form">{{ csrf }}
-<section class="panel"><div class="panel-head"><h2>Theme</h2></div>
+<section class="panel" data-tour="themes"><div class="panel-head"><h2>Theme</h2></div>
 <div class="theme-grid">
 <label class="theme-opt"><input class="sr" type="radio" name="theme" value="system" {{ 'checked' if cur.name == 'system' }}>
 <div class="tp-pair">{% set a = themes[0] %}{% set b = themes[1] %}{{ preview(a.bg, a.surface, a.ink, a.accent, a.accent_ink) }}{{ preview(b.bg, b.surface, b.ink, b.accent, b.accent_ink) }}</div><span>Match my device</span></label>

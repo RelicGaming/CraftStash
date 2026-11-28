@@ -24,12 +24,13 @@
 <header class="top"><div class="top-in">
 <a class="brand" href="{{ url_for('home') }}" aria-label="Craft Stash home"><span class="logo"><svg class="i"><use href="#i-logo"/></svg></span><span class="brand-text">Craft Stash</span></a>
 <nav class="tabs" aria-label="Main">
-<a href="{{ url_for('home') }}" {% if section == 'collections' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-box"/></svg><span>Collections</span></a>
-<a href="{{ url_for('projects') }}" {% if section == 'projects' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-file"/></svg><span>Projects</span></a>
-<a href="{{ url_for('shopping') }}" {% if section == 'shopping' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-cart"/></svg><span>Shopping</span>{% if shop_count %}<span class="pill warn count" aria-label="{{ shop_count }} to buy">{{ shop_count }}</span>{% endif %}</a>
-<a href="{{ url_for('tools') }}" {% if section == 'tools' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-grid"/></svg><span>Tools</span></a>
-<a href="{{ url_for('search') }}" {% if section == 'search' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-search"/></svg><span>Search</span></a></nav>
-<details class="menu me"><summary class="who{{ ' current' if section == 'me' }}" aria-label="Account menu"><span class="avatar" style="--h:{{ (g.user.id * 67) % 360 }}">{{ g.user.username[0]|upper }}</span><span class="small hide-m">{{ g.user.username }}</span><svg class="i chev"><use href="#i-chev-d"/></svg></summary>
+<a data-tour="nav-collections" href="{{ url_for('home') }}" {% if section == 'collections' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-box"/></svg><span>Collections</span></a>
+<a data-tour="nav-projects" href="{{ url_for('projects') }}" {% if section == 'projects' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-file"/></svg><span>Projects</span></a>
+<a data-tour="nav-shopping" href="{{ url_for('shopping') }}" {% if section == 'shopping' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-cart"/></svg><span>Shopping</span>{% if shop_count %}<span class="pill warn count" aria-label="{{ shop_count }} to buy">{{ shop_count }}</span>{% endif %}</a>
+<a data-tour="nav-tools" href="{{ url_for('tools') }}" {% if section == 'tools' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-grid"/></svg><span>Tools</span></a>
+<a data-tour="nav-search" href="{{ url_for('search') }}" {% if section == 'search' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-search"/></svg><span>Search</span></a></nav>
+<button type="button" class="help-btn" data-tour="help" data-tour-start aria-label="How this page works" title="How this page works">?</button>
+<details class="menu me" data-tour="me"><summary class="who{{ ' current' if section == 'me' }}" aria-label="Account menu"><span class="avatar" style="--h:{{ (g.user.id * 67) % 360 }}">{{ g.user.username[0]|upper }}</span><span class="small hide-m">{{ g.user.username }}</span><svg class="i chev"><use href="#i-chev-d"/></svg></summary>
 <div class="menu-list" role="menu"><div class="menu-who muted small">Signed in as <strong>{{ g.user.username }}</strong></div>
 <a role="menuitem" href="{{ url_for('account') }}" {% if ep == 'account' %}aria-current="page"{% endif %}>Account and API tokens</a>
 <a role="menuitem" href="{{ url_for('appearance') }}" {% if ep == 'appearance' %}aria-current="page"{% endif %}>Appearance</a>
@@ -37,4 +38,5 @@
 <form method="post" action="{{ url_for('logout') }}">{{ csrf }}<button role="menuitem" class="danger-text">Log out</button></form></div></details>
 </div></header>{% endif %}
 <main class="wrap">{% for m in get_flashed_messages() %}<div class="notice" role="status"><svg class="i"><use href="#i-info"/></svg><span>{{ m }}</span></div>{% endfor %}
-{% block body %}{% endblock %}</main></body></html>
+{% block body %}{% endblock %}</main>
+{% if tour_json %}<div id="tour-data" hidden data-url="{{ url_for('tour_done') }}" data-csrf="{{ session.get('csrf', '') }}" data-json="{{ tour_json }}"></div>{% endif %}</body></html>

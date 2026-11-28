@@ -2,7 +2,7 @@
 {% block body %}
 <div class="page-head"><h1>Wishlist</h1><span class="grow"></span><div class="actions">
 {% if rows %}<button class="btn secondary" id="copy" type="button"><svg class="i"><use href="#i-file"/></svg>Copy as text</button>{% endif %}
-<a class="btn" href="{{ url_for('wish_new') }}"><svg class="i"><use href="#i-plus"/></svg>Add a wish</a></div></div>
+<a class="btn" data-tour="add-wish" href="{{ url_for('wish_new') }}"><svg class="i"><use href="#i-plus"/></svg>Add a wish</a></div></div>
 {% include "shop_tabs.html" %}
 <p class="muted">{% if got %}Wishes you've bought. They stay here for the record.{% else %}Things you want but don't have yet, or want to watch the price of, and the shops you saw them at.{% endif %}
 <a class="noprint" href="{{ url_for('wishlist') if got else url_for('wishlist', show='got') }}">{{ 'Back to the open wishes' if got else 'Show what you bought' }}</a></p>

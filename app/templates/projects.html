@@ -8,7 +8,7 @@
 <label class="field"><span>Name</span><input name="name" required maxlength="100" placeholder="Baby blanket"></label>
 <button class="btn"><svg class="i"><use href="#i-plus"/></svg>Create project</button></form>{% endmacro %}
 {% block body %}
-<div class="page-head"><h1>Projects</h1>{% if link_import_on %}<span class="grow"></span><a class="btn secondary" href="{{ url_for('link_import') }}"><svg class="i"><use href="#i-plus"/></svg>Import from a link</a>{% endif %}</div>
+<div class="page-head"><h1>Projects</h1>{% if link_import_on %}<span class="grow"></span><a class="btn secondary" data-tour="import-link" href="{{ url_for('link_import') }}"><svg class="i"><use href="#i-plus"/></svg>Import from a link</a>{% endif %}</div>
 <form class="panel filters" method="get" action="{{ url_for('projects') }}" data-remember="projects">
 <div class="inline"><input type="search" name="q" value="{{ f.q }}" maxlength="100" placeholder="Search names, notes and steps" aria-label="Search projects">
 <button class="btn secondary">Apply</button>{% if f.active or f.group != 'status' or f.sort != 'name' %}<a class="btn ghost" href="{{ url_for('projects') }}" data-forget>Clear</a>{% endif %}</div>

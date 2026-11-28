@@ -5,7 +5,7 @@
 <div class="actions"><a class="btn sm" href="{{ url_for('item_new', tid=t.id) }}"><svg class="i"><use href="#i-plus"/></svg>Add {{ t.name|lower }}</a></div></div>
 <form class="panel" method="post" action="{{ url_for('update_type', tid=t.id) }}">{{ csrf }}<div class="panel-head"><div><h2>Name and unit</h2><p class="muted small m-hint">{{ t.name }} is a material type in {{ t.pool_name }}.</p></div></div>
 <div class="inline"><input name="name" value="{{ t.name }}" required maxlength="60" aria-label="Type name"><input name="unit" value="{{ t.unit }}" maxlength="20" placeholder="Unit" aria-label="Unit"><button class="btn secondary">Save</button></div></form>
-<section class="panel"><div class="panel-head"><div><h2>Custom fields</h2><p class="muted small m-hint">Every {{ t.name|lower }} item gets these fields, and they're searchable. Renaming keeps the data. Deleting a field removes its values.</p></div></div>
+<section class="panel" data-tour="fields"><div class="panel-head"><div><h2>Custom fields</h2><p class="muted small m-hint">Every {{ t.name|lower }} item gets these fields, and they're searchable. Renaming keeps the data. Deleting a field removes its values.</p></div></div>
 {% for f in fields %}<form class="inline" style="padding:8px 0" method="post" action="{{ url_for('update_field', tid=t.id, fid=f.id) }}">{{ csrf }}
 <input name="label" value="{{ f.label }}" required maxlength="40" aria-label="Label" style="flex:1 1 150px">
 <select name="type" aria-label="Field type" style="flex:0 0 110px">{% for ty, l in (('text','Text'),('number','Number'),('choice','Dropdown')) %}<option value="{{ ty }}" {{ 'selected' if f.type == ty }}>{{ l }}</option>{% endfor %}</select>

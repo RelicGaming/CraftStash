@@ -1,7 +1,7 @@
 {# The pattern settings, shared by the new-pattern form and the pattern page. Needs s, crafts, catalogues, pools, types. #}
 <div class="form-grid" data-pattern-form>
-<label class="field"><span>Craft</span><select name="craft" data-craft>{% for k, c in crafts.items() %}<option value="{{ k }}" data-catalogue="{{ c.catalogue }}" {{ 'selected' if s.craft == k }}>{{ c.label }}</option>{% endfor %}</select></label>
-<label class="field"><span>Colours from</span><select name="palette" data-palette>
+<label class="field" data-tour="pattern-craft"><span>Craft</span><select name="craft" data-craft>{% for k, c in crafts.items() %}<option value="{{ k }}" data-catalogue="{{ c.catalogue }}" {{ 'selected' if s.craft == k }}>{{ c.label }}</option>{% endfor %}</select></label>
+<label class="field" data-tour="pattern-colours"><span>Colours from</span><select name="palette" data-palette>
 <optgroup label="Catalogue">{% for k, v in catalogues.items() %}<option value="catalogue:{{ k }}" {{ 'selected' if s.palette == 'catalogue:' ~ k }}>{{ v }}</option>{% endfor %}</optgroup>
 {% if pools %}<optgroup label="My stash: a collection">{% for p in pools %}<option value="pool:{{ p.id }}" {{ 'selected' if s.palette == 'pool:' ~ p.id }}>{{ p.name }}</option>{% endfor %}</optgroup>
 <optgroup label="My stash: one type">{% for t in types %}<option value="type:{{ t.id }}" {{ 'selected' if s.palette == 'type:' ~ t.id }}>{{ t.pname }} / {{ t.name }}</option>{% endfor %}</optgroup>{% endif %}
