@@ -1,9 +1,9 @@
 """Collections (pools), sharing, material types and their custom fields."""
-import csv, dbx, importer, io, json, re, secrets
-from flask import abort, flash, redirect, render_template, request, Response, url_for
+import core, csv, dbx, importer, io, json, re, secrets
+from flask import abort, flash, redirect, render_template, request, Response, send_from_directory, url_for
 from types import MappingProxyType
 from core import (app, clean, db, drop_reservations, find_user, get, GROUP_HEX, LIKE, like, log, pool_impact,
-    pool_of, purge_photos, q, run, type_impact, type_of, uid)
+    PHOTOS, pool_of, purge_photos, purge_pool_covers, q, run, save_photo, type_impact, type_of, uid, used_bytes)
 from items import fit_places
 
 # ---------- pools ----------
@@ -46,8 +46,37 @@ def new_pool():
 
 @app.post("/collections/<int:pid>/delete")
 def del_pool(pid):
-    pool_of(pid, owner=True); purge_photos("pool", pid); run("DELETE FROM pools WHERE id=?", pid)
+    pool_of(pid, owner=True); purge_photos("pool", pid); purge_pool_covers("pool", pid); run("DELETE FROM pools WHERE id=?", pid)
     return redirect(url_for("home"))
+
+# ---------- cover picture (the owner and anyone with can-edit access may change it) ----------
+@app.get("/collections/<int:pid>/cover")
+def pool_cover(pid):
+    p = pool_of(pid)
+    if not p or not p["photo"]: abort(404)
+    r = send_from_directory(PHOTOS, p["photo"], mimetype="image/jpeg"); r.headers["Cache-Control"] = "private, max-age=3600"
+    return r
+
+def set_pool_cover(pid, name):
+    """Make name (a file in PHOTOS, or '') the collection's cover; the old one is deleted."""
+    old = get("SELECT photo FROM pools WHERE id=?", pid)["photo"]
+    run("UPDATE pools SET photo=? WHERE id=?", name, pid)
+    if old and old != name: (PHOTOS / old).unlink(missing_ok=True)
+
+def file_size(name):
+    f = PHOTOS / name; return f.stat().st_size if name and f.is_file() else 0
+
+@app.post("/collections/<int:pid>/cover")
+def pool_cover_set(pid):
+    p = pool_of(pid, write=True); up = request.files.get("photo")
+    if request.form.get("remove"): set_pool_cover(pid, "")
+    elif up and up.filename:
+        name = save_photo(up)
+        if not name: flash("That picture couldn't be read. Use a JPEG, PNG, WebP or GIF image.")
+        elif core.QUOTA and used_bytes(p["user_id"]) - file_size(p["photo"]) + file_size(name) > core.QUOTA:
+            (PHOTOS / name).unlink(missing_ok=True); flash("That would go over the owner's storage limit.")
+        else: set_pool_cover(pid, name)
+    return redirect(url_for("pool", pid=pid))
 
 def places_in(pid):
     """item id -> its extra storage places, for one collection."""

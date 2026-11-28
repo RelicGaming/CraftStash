@@ -53,8 +53,11 @@ def m_link_import(c):   # v10: a project's cover picture and the link it was imp
 def m_patterns(c):   # v11: patterns is a new table, so the schema script makes it on every engine (the step takes the backup)
     """Nothing to change in existing rows."""
 
+def m_collection_cover(c):   # v12: a collection's cover picture
+    add_col(c, "pools", "photo", "TEXT NOT NULL DEFAULT ''")
+
 STEPS = [m_fields, m_low, m_theme, m_active, m_photo, m_used, m_stale_reservations, m_project_dates, m_wishlist, m_link_import,
-         m_patterns]
+         m_patterns, m_collection_cover]
 
 def statements(script):
     """Split a SQL script into single statements, so it can run inside one transaction (executescript would commit)."""
@@ -124,7 +127,11 @@ def s_link_import(c):     # projects.photo and projects.source (see m_link_impor
         if col not in have:
             c.execute(f"ALTER TABLE projects ADD COLUMN {col} TEXT NOT NULL " + ("DEFAULT ''" if c.engine == "postgres" else "DEFAULT ('')"))
 
-SERVER_STEPS = [s_project_dates, s_link_import]
+def s_collection_cover(c):   # pools.photo (see m_collection_cover)
+    if "photo" not in server_cols(c, "pools"):
+        c.execute("ALTER TABLE pools ADD COLUMN photo TEXT NOT NULL " + ("DEFAULT ''" if c.engine == "postgres" else "DEFAULT ('')"))
+
+SERVER_STEPS = [s_project_dates, s_link_import, s_collection_cover]
 
 def schema_file(engine):
     return (Path(__file__).parent / "schema" / f"{engine}.sql").read_text()

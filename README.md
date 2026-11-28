@@ -13,7 +13,7 @@ container; SQLite by default, or PostgreSQL / MariaDB / MySQL; runs behind any r
 - [Troubleshooting](#troubleshooting) · [Development](#development)
 
 ## Features
-- **Collections** (one per craft) hold **material types** (own unit and custom text/number/dropdown fields) which hold **items** (colour swatch, optional photo, variant, stock, price, location, low-stock level). An item can be **split across several storage places**: use or add stock at a particular place, or move some between places (CSV export shows the main location and the total).
+- **Collections** (one per craft, with an optional cover picture) hold **material types** (own unit and custom text/number/dropdown fields) which hold **items** (colour swatch, optional photo, variant, stock, price, location, low-stock level). An item can be **split across several storage places**: use or add stock at a particular place, or move some between places (CSV export shows the main location and the total).
 - **Add from a catalogue**: tick the DMC flosses (or DMC drills, Perler, Hama, Artkal beads) you own and each is added with its number, name, colour family and swatch; you enter how many and where. See [Colour catalogues](#colour-catalogues).
 - **Search everything**: one search box across every collection you own or that's shared with you, plus project names and notes.
 - Search a collection for any text or one field (`Width:150`), sort, export or **import CSV** (with a check-only mode), see the **activity** history and undo stock changes.

@@ -4,6 +4,13 @@ All notable changes to Craft Stash. The format follows [Keep a Changelog](https:
 and versions follow [Semantic Versioning](https://semver.org/). What a patch, minor and major release may change is
 under [Versions and upgrades](README.md#versions-and-upgrades) in the README.
 
+## [Unreleased]
+
+### Added
+- Cover pictures for collections (#49): the owner and anyone with can-edit access can add, replace or remove one. It
+  shows on the Collections page and at the top of the collection, and counts towards the owner's storage limit.
+  Collections without one look as before.
+
 ## [1.0.0-rc.1] - 2026-11-28
 
 The first numbered release. Everything up to here, grouped by area.

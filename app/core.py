@@ -225,9 +225,14 @@ def log(pool_id, kind, text, item_id=None, delta=None, commit=True):
                  (g.user["id"] if getattr(g, "user", None) else None, pool_id, item_id, kind, text[:300], delta))
     if commit: db().commit()
 
+def purge_pool_covers(scope, id):   # a collection's cover picture
+    for r in q("SELECT photo FROM pools WHERE photo<>'' AND " + POOL_COVER_SCOPES[scope], id): (PHOTOS / r["photo"]).unlink(missing_ok=True)
+
 def purge_photos(scope, id):
     for r in q("""SELECT i.photo FROM items i JOIN types t ON t.id=i.type_id JOIN pools p ON p.id=t.pool_id
                   WHERE i.photo<>'' AND """ + PHOTO_SCOPES[scope], id): (PHOTOS / r["photo"]).unlink(missing_ok=True)
+
+POOL_COVER_SCOPES = MappingProxyType({"user": "user_id=?", "pool": "id=?"})
 
 def purge_step_photos(scope, id):
     for r in q("SELECT sp.stored FROM step_photos sp JOIN steps s ON s.id=sp.step_id JOIN projects p ON p.id=s.project_id WHERE " + STEP_PHOTO_SCOPES[scope], id):
@@ -263,7 +268,9 @@ def drop_reservations(pool_id, user_id):   # someone lost access to a collection
            AND item_id IN (SELECT i.id FROM items i JOIN types t ON t.id=i.type_id WHERE t.pool_id=?)""", user_id, pool_id)
 
 def used_bytes(user_id):
-    return db().execute("""SELECT (SELECT COALESCE(SUM(f.size),0) FROM files f JOIN projects p ON p.id=f.project_id WHERE p.user_id=?)
+    covers = sum((PHOTOS / r["photo"]).stat().st_size for r in q("SELECT photo FROM pools WHERE user_id=? AND photo<>''", user_id)
+                 if (PHOTOS / r["photo"]).is_file())     # a collection's cover is a file with no size column
+    return covers + db().execute("""SELECT (SELECT COALESCE(SUM(f.size),0) FROM files f JOIN projects p ON p.id=f.project_id WHERE p.user_id=?)
                                 + (SELECT COALESCE(SUM(sp.size),0) FROM step_photos sp JOIN steps s ON s.id=sp.step_id
                                    JOIN projects p ON p.id=s.project_id WHERE p.user_id=?)""", (user_id, user_id)).fetchone()[0]
 
