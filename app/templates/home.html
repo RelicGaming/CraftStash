@@ -1,4 +1,5 @@
 {% extends "base.html" %}{% block title %}Collections - Craft Stash{% endblock %}
+{% macro cover(p) %}{% if p.photo %}<img class="tile-photo" src="{{ url_for('pool_cover', pid=p.id) }}" alt="" loading="lazy">{% endif %}{% endmacro %}
 {% macro strip(h) %}<div class="strip">{% for c in (h or '').split(',')[:24] if c %}<i style="--c:{{ c }}"></i>{% endfor %}</div>{% endmacro %}
 {% block body %}
 {% set mine = pools|selectattr('is_owner')|list %}{% set shared = pools|rejectattr('is_owner')|list %}
@@ -7,14 +8,14 @@
 {% if pools %}<form class="inline" method="get" action="{{ url_for('search') }}" role="search" style="margin-bottom:20px"><div class="search"><svg class="i"><use href="#i-search"/></svg>
 <input name="q" type="search" maxlength="100" placeholder="Search every collection" aria-label="Search all collections"></div><button class="btn secondary">Search</button></form>{% endif %}
 <div class="tiles">
-{% for p in mine %}<a class="tile" href="{{ url_for('pool', pid=p.id) }}">{{ strip(p.hexes) }}
+{% for p in mine %}<a class="tile" href="{{ url_for('pool', pid=p.id) }}">{{ cover(p) }}{{ strip(p.hexes) }}
 <div class="tile-body"><h3>{{ p.name }}</h3>{% if p.craft %}<span class="muted small">{{ p.craft }}</span>{% endif %}
 <div class="tile-meta"><span class="pill">{{ p.n }} {{ 'item' if p.n == 1 else 'items' }}</span></div></div></a>{% endfor %}
 <form class="tile add" method="post" action="{{ url_for('new_pool') }}">{{ csrf }}<h3>New collection</h3>
 <label class="field"><span>Name</span><input name="name" required maxlength="80" placeholder="Knitting"></label>
 <button class="btn"><svg class="i"><use href="#i-plus"/></svg>Create collection</button></form></div>
 {% if shared %}<h2 class="section-title">Shared with you</h2><div class="tiles">
-{% for p in shared %}<a class="tile" href="{{ url_for('pool', pid=p.id) }}">{{ strip(p.hexes) }}
+{% for p in shared %}<a class="tile" href="{{ url_for('pool', pid=p.id) }}">{{ cover(p) }}{{ strip(p.hexes) }}
 <div class="tile-body"><h3>{{ p.name }}</h3>{% if p.craft %}<span class="muted small">{{ p.craft }}</span>{% endif %}
 <div class="tile-meta"><span class="pill accent">{{ 'Can edit' if p.can_edit else 'View only' }}</span><span class="pill">from {{ p.owner }}</span><span class="pill">{{ p.n }} {{ 'item' if p.n == 1 else 'items' }}</span></div></div></a>{% endfor %}</div>{% endif %}
 {% endblock %}

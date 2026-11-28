@@ -341,3 +341,4 @@ summary.who.current .avatar{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--
 .cat-qty{display:flex;gap:6px}.cat-qty input{width:5.5rem}.cat-qty input+input{width:9rem}
 .cat-row:not(:has(input[name=pick]:checked)) .cat-qty input+input{display:none}
 @media(max-width:560px){.cat-row{grid-template-columns:3rem 1fr}.cat-qty{grid-column:2}.cat-qty input+input{flex:1}.cat-row:not(:has(input[name=pick]:checked)) .cat-qty{display:none}}
+.pool-cover{margin-bottom:18px}

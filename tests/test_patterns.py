@@ -259,7 +259,7 @@ def test_an_older_sqlite_database_gets_the_table(make_env, tmp_path):
     make_env(); d = sqlite3.connect(tmp_path / "craft.db")
     d.execute("DROP TABLE patterns"); d.execute("PRAGMA user_version=10"); d.commit(); d.close()
     make_env(); d = sqlite3.connect(tmp_path / "craft.db")
-    assert d.execute("SELECT COUNT(*) FROM patterns").fetchone()[0] == 0 and d.execute("PRAGMA user_version").fetchone()[0] == 11
+    assert d.execute("SELECT COUNT(*) FROM patterns").fetchone()[0] == 0 and d.execute("PRAGMA user_version").fetchone()[0] == len(__import__("migrations").STEPS)
     assert list((tmp_path / "backups").glob("*"))                                       # backed up first
 
 @pytest.mark.skipif(not TEST_DB, reason="needs a server database")

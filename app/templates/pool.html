@@ -9,9 +9,11 @@
 {% if pool.can_edit %}<a role="menuitem" href="{{ url_for('import_csv', pid=pool.id) }}">Import from CSV</a>{% endif %}
 <a role="menuitem" href="{{ url_for('export_csv', pid=pool.id) }}">Export to CSV</a>
 {% for t in tools_for(pool) %}<a role="menuitem" href="{{ url_for(t.endpoint, palette='pool:' ~ pool.id, check='pool:' ~ pool.id) }}">{{ t.name }} with these colours</a>{% endfor %}
+{% if pool.can_edit %}<a role="menuitem" href="#cover">Cover picture</a>{% endif %}
 {% if pool.is_owner %}<a role="menuitem" href="#settings">Collection settings and sharing</a>{% endif %}
 {% if not pool.is_owner %}<form method="post" action="{{ url_for('leave_pool', pid=pool.id) }}" data-confirm="Leave this collection? Your reservations from it will be removed.">{{ csrf }}<button role="menuitem" class="danger-text">Leave collection</button></form>{% endif %}
 </div></details></div></div>
+{% if pool.photo %}<img class="cover pool-cover" src="{{ url_for('pool_cover', pid=pool.id) }}" alt="">{% endif %}
 {% macro type_form(first) %}
 <form method="post" action="{{ url_for('new_type', pid=pool.id) }}">{{ csrf }}
 {% if presets %}<p class="muted small" style="margin:0 0 8px">{{ 'Tap one to start' if first else 'Quick add' }}. Each comes with a unit and useful fields you can change later.</p>
@@ -70,6 +72,11 @@
 {% if pool.can_edit and groups %}<details class="panel stitch add-type"><summary><svg class="i"><use href="#i-plus"/></svg><strong>Add another material type</strong></summary>
 <div class="mt-12">{{ type_form(false) }}</div></details>{% endif %}
 
+{% if pool.can_edit %}<section class="panel" id="cover"><div class="panel-head"><h2>Cover picture</h2></div>
+{% if not pool.photo %}<p class="muted small m0">No cover yet. It shows on the Collections page and at the top of this page.</p>{% endif %}
+<form class="cover-form" method="post" action="{{ url_for('pool_cover_set', pid=pool.id) }}" enctype="multipart/form-data">{{ csrf }}
+<input type="file" name="photo" accept="image/*" required aria-label="{{ 'Replace the cover picture' if pool.photo else 'Add a cover picture' }}"><button class="btn secondary sm">{{ 'Replace' if pool.photo else 'Add cover' }}</button></form>
+{% if pool.photo %}<form class="mt-8" method="post" action="{{ url_for('pool_cover_set', pid=pool.id) }}" data-confirm="Remove the cover picture?">{{ csrf }}<button class="btn ghost danger sm" name="remove" value="1">Remove cover</button></form>{% endif %}</section>{% endif %}
 {% if pool.is_owner %}
 <h2 class="section-title" id="settings">Collection settings</h2>
 <form class="panel" method="post" action="{{ url_for('update_pool', pid=pool.id) }}">{{ csrf }}<div class="panel-head"><h2>Name and craft</h2></div>
