@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% block title %}Import from a link - Craft Stash{% endblock %}
 {% block body %}
 <a class="back" href="{{ url_for('projects') }}"><svg class="i"><use href="#i-chev-l"/></svg>Projects</a>
-<div class="page-head"><h1>Import from a link</h1><span class="grow"></span><a class="btn secondary" href="{{ url_for('board_import') }}">Import a board</a></div>
+<div class="page-head"><h1>Import from a link</h1><span class="grow"></span><a class="btn secondary" data-tour="board-link" href="{{ url_for('board_import') }}">Import a board</a></div>
 {% if shared %}<div class="notice"><svg class="i"><use href="#i-info"/></svg><span>Shared from your phone. Check the link and choose where it goes.</span></div>{% endif %}
-<form class="panel" method="post" enctype="multipart/form-data" data-busy>{{ csrf }}
+<form class="panel" data-tour="link-form" method="post" enctype="multipart/form-data" data-busy>{{ csrf }}
 <div class="form-grid">
 <label class="field wide"><span>Link</span><input name="url" type="url" value="{{ url }}" required maxlength="500" inputmode="url" {{ 'autofocus' if not url }}
   placeholder="https://pin.it/... or any page with a picture"></label>

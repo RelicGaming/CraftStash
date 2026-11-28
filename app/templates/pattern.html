@@ -2,20 +2,20 @@
 {% block body %}
 <a class="back" href="{{ url_for('tools') }}"><svg class="i"><use href="#i-chev-l"/></svg>Tools</a>
 <div class="page-head"><h1>{{ p.name }}</h1><span class="pill">{{ craft.label }}</span><span class="grow"></span>
-<div class="actions"><a class="btn" href="{{ url_for('pattern_pdf', id=p.id) }}" target="_blank" rel="noopener"><svg class="i"><use href="#i-print"/></svg>PDF to print</a>
+<div class="actions" data-tour="pattern-actions"><a class="btn" href="{{ url_for('pattern_pdf', id=p.id) }}" target="_blank" rel="noopener"><svg class="i"><use href="#i-print"/></svg>PDF to print</a>
 <details class="menu"><summary class="btn secondary" aria-label="More pattern actions"><svg class="i"><use href="#i-more"/></svg>More</summary><div class="menu-list" role="menu">
 <a role="menuitem" href="{{ url_for('pattern_png', id=p.id, style=style, download=1) }}">Download the chart (PNG)</a>
 <a role="menuitem" href="{{ url_for('pattern_source', id=p.id) }}" target="_blank" rel="noopener">Original picture</a>
 <form method="post" action="{{ url_for('pattern_delete', id=p.id) }}" data-confirm="Delete this pattern?">{{ csrf }}<button role="menuitem" class="danger-text">Delete pattern</button></form>
 </div></details></div></div>
 <div class="cols pattern-cols"><div>
-<section class="panel"><div class="panel-head"><h2>Chart</h2><span class="muted small">{{ chart.w }} x {{ chart.h }}, {{ rows|length }} colours, {{ '{:,}'.format(total) }} {{ craft.cells }}</span></div>
+<section class="panel" data-tour="chart"><div class="panel-head"><h2>Chart</h2><span class="muted small">{{ chart.w }} x {{ chart.h }}, {{ rows|length }} colours, {{ '{:,}'.format(total) }} {{ craft.cells }}</span></div>
 {% for ln in lines %}<p class="small m0{{ ' muted' if not loop.first }}">{{ ln }}</p>{% endfor %}
 <div class="inline mt-12 chart-tools"><div class="chips" role="group" aria-label="Show">{% for k, v in (('both', 'Colours and symbols'), ('colour', 'Colours'), ('symbols', 'Symbols')) %}<a class="chip pick-link{{ ' on' if style == k }}" href="{{ url_for('pattern', id=p.id, style=k) }}">{{ v }}</a>{% endfor %}</div>
 <span class="grow"></span><button type="button" class="btn secondary sm" data-zoom="-1" aria-label="Zoom out">-</button><button type="button" class="btn secondary sm" data-zoom="0">Fit</button><button type="button" class="btn secondary sm" data-zoom="1" aria-label="Zoom in">+</button></div>
 <div class="chart-view mt-8" data-chart-view><img src="{{ url_for('pattern_png', id=p.id, style=style) }}" alt="The chart for {{ p.name }}"></div>
 </section>
-<section class="panel"><div class="panel-head"><h2>Colours</h2><span class="muted small">Compared with your free stock now</span></div>
+<section class="panel" data-tour="legend"><div class="panel-head"><h2>Colours</h2><span class="muted small">Compared with your free stock now</span></div>
 <div class="table-wrap"><table class="legend"><thead><tr><th>Key</th><th>Colour</th><th class="num">{{ craft.cells|capitalize }}</th><th>Needed</th><th>In your stash</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><span class="key" style="--c:{{ r.hex }};--k:{{ r.ink }}">{{ r.symbol }}</span></td>
 <td><strong>{{ r.label }}</strong> <span class="muted small">{{ r.hex }}</span></td><td class="num" data-unit="{{ craft.cells }}">{{ "{:,}".format(r.count) }}</td><td>{{ r|amount }}</td>

@@ -19,7 +19,7 @@
 {% if not mine %}<div class="notice"><svg class="i"><use href="#i-info"/></svg><span>Shared by {{ p.owner }}. You can view and print this project but not change it.</span></div>{% endif %}
 {% if p.notes %}<div class="print-only" style="white-space:pre-wrap;margin-bottom:12px">{{ p.notes }}</div>{% endif %}
 <div class="cols"><div>
-<section class="panel"><div class="panel-head"><h2>Materials needed</h2>{% if mine and cost %}<span class="muted small">About {{ cost|money }} of supplies</span>{% endif %}</div>
+<section class="panel" data-tour="materials"><div class="panel-head"><h2>Materials needed</h2>{% if mine and cost %}<span class="muted small">About {{ cost|money }} of supplies</span>{% endif %}</div>
 <div class="strip lg">{% for h in hexes %}<i style="--c:{{ h }}"></i>{% endfor %}</div>
 {% for a in assigned %}<div class="list-row mat-row"><span class="sw-dot{{ '' if a.hex else ' none' }}" {% if a.hex %}style="--c:{{ a.hex }}"{% endif %}></span>
 <div class="grow"><strong>{{ a.name }}</strong>{% if a.colour %} <span class="muted">{{ a.colour }}</span>{% endif %}<div class="muted small">{{ a.tname }}{% if a.subtype %}, {{ a.subtype }}{% endif %}</div></div>
@@ -31,7 +31,7 @@
 <select name="item_id" required aria-label="Item" style="flex:3 1 240px"><option value="">Choose a supply</option>
 {% for s in avail %}<option value="{{ s.id }}">{{ s.pname }} / {{ s.tname }}: {{ s.name }} {{ s.colour }} ({{ '%g'|format(s.free) }} {{ s.unit }} free)</option>{% endfor %}</select>
 <input name="qty" type="number" step="any" min="0" placeholder="Amount" required aria-label="Amount" style="flex:1 1 90px"><button class="btn">Assign</button></form>{% endif %}
-{% if wishes or (mine and p.status not in ('template', 'done')) %}<h3 class="mt-14">On the wishlist</h3>
+{% if wishes or (mine and p.status not in ('template', 'done')) %}<h3 class="mt-14" data-tour="project-wishes">On the wishlist</h3>
 {% for w in wishes %}<div class="list-row"><span class="sw-dot{{ '' if w.hex else ' none' }}" {% if w.hex %}style="--c:{{ w.hex }}"{% endif %}></span>
 <div class="grow"><a href="{{ url_for('wish', wid=w.id) }}"><strong>{{ w.name }}</strong></a>{% if w.colour %} <span class="muted">{{ w.colour }}</span>{% endif %}</div>
 <span class="small">{{ '%g'|format(w.qty) }}{% if w.unit %} {{ w.unit }}{% endif %}{% if w.best is not none %}, from {{ w.best|money }}{% endif %}</span></div>
@@ -72,7 +72,7 @@
 <div class="form-actions"><button class="btn">Save details</button></div></form>
 {% elif p.notes %}<section class="panel noprint"><div class="panel-head"><h2>Notes</h2></div><div style="white-space:pre-wrap;overflow-wrap:anywhere">{{ p.notes }}</div></section>{% endif %}
 
-<section class="panel"><div class="panel-head"><h2>Guides and patterns</h2></div>
+<section class="panel" data-tour="files"><div class="panel-head"><h2>Guides and patterns</h2></div>
 {% for f in files %}<div class="list-row"><svg class="i muted"><use href="#i-file"/></svg><a class="grow" href="{{ url_for('file', fid=f.id) }}" target="_blank" rel="noopener">{{ f.name }}</a><span class="muted small">{{ (f.size / 1024)|round|int }} KB</span>
 {% if mine %}<form class="noprint" method="post" action="{{ url_for('del_file', fid=f.id) }}">{{ csrf }}<button class="btn ghost danger sm">Delete</button></form>{% endif %}</div>
 {% else %}<p class="muted small">{{ 'No files yet. PDFs and images open in the browser, ready to print.' if mine else 'No files attached.' }}</p>{% endfor %}

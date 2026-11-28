@@ -7,8 +7,8 @@
 {% if result.new_types %}<span class="pill">{{ result.new_types }} new {{ 'type' if result.new_types == 1 else 'types' }}</span>{% endif %}{% if result.new_fields %}<span class="pill">{{ result.new_fields }} new {{ 'field' if result.new_fields == 1 else 'fields' }}</span>{% endif %}</div>
 {% for e in result.errors %}<p class="small" style="margin:2px 0">{{ e }}</p>{% endfor %}
 {% if result.dry %}<p class="muted small">Untick "Check only" below and import again to apply it.</p>{% endif %}</section>{% endif %}
-<form class="panel" method="post" enctype="multipart/form-data">{{ csrf }}
-<p style="margin-top:0">Use a CSV with a header row. The columns are Material type, Name, Colour, Variant, In stock, Unit, Price per unit, Low stock at, Location, Notes and Swatch (hex). Any other column becomes a custom field. Only Name is required. <a href="{{ url_for('import_template') }}">Download a template</a>, or export this collection to see the format.</p>
+<form class="panel" data-tour="csv-form" method="post" enctype="multipart/form-data">{{ csrf }}
+<p style="margin-top:0">Use a CSV with a header row. The columns are Material type, Name, Colour, Variant, In stock, Unit, Price per unit, Low stock at, Location, Notes and Swatch (hex). Any other column becomes a custom field. Only Name is required. <a data-tour="csv-template" href="{{ url_for('import_template') }}">Download a template</a>, or export this collection to see the format.</p>
 <div class="form-grid">
 <label class="field wide"><span>CSV file</span><input type="file" name="file" accept=".csv,text/csv" required></label>
 <label class="field"><span>If a row already exists (same type, name and colour)</span><select name="mode"><option value="update">Update it</option><option value="add">Add it again as a new item</option></select></label>

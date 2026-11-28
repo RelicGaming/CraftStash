@@ -4,6 +4,13 @@ All notable changes to Craft Stash. The format follows [Keep a Changelog](https:
 and versions follow [Semantic Versioning](https://semver.org/). What a patch, minor and major release may change is
 under [Versions and upgrades](README.md#versions-and-upgrades) in the README.
 
+## [Unreleased]
+
+### Added
+- Guided tours: a welcome tour on a new account's first sign-in (back at each sign-in until finished or turned off),
+  and a ? button on every page for a spotlight tour of that page. Existing accounts skip the welcome tour.
+  Schema v12 adds `users.tours`.
+
 ## [1.0.0-rc.1] - 2026-11-28
 
 The first numbered release. Everything up to here, grouped by area.

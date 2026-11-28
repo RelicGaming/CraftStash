@@ -53,8 +53,14 @@ def m_link_import(c):   # v10: a project's cover picture and the link it was imp
 def m_patterns(c):   # v11: patterns is a new table, so the schema script makes it on every engine (the step takes the backup)
     """Nothing to change in existing rows."""
 
+def m_tours(c):   # v12: which tutorials each person has finished or turned off. People who already use Craft Stash
+    """skip the welcome tour (they can still start it from the ? button); new accounts get it on first sign-in."""
+    if "tours" not in cols(c, "users"):
+        c.execute("ALTER TABLE users ADD COLUMN tours TEXT NOT NULL DEFAULT '{}'")
+        c.execute("""UPDATE users SET tours='{"welcome": "done"}'""")
+
 STEPS = [m_fields, m_low, m_theme, m_active, m_photo, m_used, m_stale_reservations, m_project_dates, m_wishlist, m_link_import,
-         m_patterns]
+         m_patterns, m_tours]
 
 def statements(script):
     """Split a SQL script into single statements, so it can run inside one transaction (executescript would commit)."""
@@ -124,7 +130,12 @@ def s_link_import(c):     # projects.photo and projects.source (see m_link_impor
         if col not in have:
             c.execute(f"ALTER TABLE projects ADD COLUMN {col} TEXT NOT NULL " + ("DEFAULT ''" if c.engine == "postgres" else "DEFAULT ('')"))
 
-SERVER_STEPS = [s_project_dates, s_link_import]
+def s_tours(c):          # users.tours (see m_tours)
+    if "tours" not in server_cols(c, "users"):
+        c.execute("ALTER TABLE users ADD COLUMN tours TEXT NOT NULL " + ("DEFAULT '{}'" if c.engine == "postgres" else "DEFAULT ('{}')"))
+        c.execute("""UPDATE users SET tours='{"welcome": "done"}'""")
+
+SERVER_STEPS = [s_project_dates, s_link_import, s_tours]
 
 def schema_file(engine):
     return (Path(__file__).parent / "schema" / f"{engine}.sql").read_text()
