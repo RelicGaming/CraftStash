@@ -4,7 +4,7 @@
 <a class="back" href="{{ url_for('wish', wid=w.id) if w else url_for('wishlist') }}"><svg class="i"><use href="#i-chev-l"/></svg>{{ w.name if w else 'Wishlist' }}</a>
 <div class="page-head"><h1>{{ 'Edit ' ~ w.name if w else 'Add a wish' }}</h1></div>
 {% if item %}<div class="notice"><svg class="i"><use href="#i-info"/></svg><span>Watching the price of {{ item.name }} ({{ item.pname }} / {{ item.tname }}). When you buy it, it's added to that item's stock.</span></div>{% endif %}
-<form class="panel{{ ' quick' if not w }}" method="post" enctype="multipart/form-data">{{ csrf }}
+<form class="panel{{ ' quick' if not w }}" data-tour="wish-form" method="post" enctype="multipart/form-data">{{ csrf }}
 {% if item %}<input type="hidden" name="item_id" value="{{ item.id }}">{% endif %}
 <div class="form-grid">
 <div class="field wide photo-first" data-photo-first><span>Photo</span>

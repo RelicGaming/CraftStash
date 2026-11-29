@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}{% if term %}{{ term }} - {% endif %}Search - Craft Stash{% endblock %}
 {% block body %}
 <div class="page-head"><h1>Search everything</h1></div>
-<form class="inline" method="get" action="{{ url_for('search') }}" role="search"><div class="search"><svg class="i"><use href="#i-search"/></svg>
+<form class="inline" method="get" action="{{ url_for('search') }}" role="search" data-tour="search-box"><div class="search"><svg class="i"><use href="#i-search"/></svg>
 <input name="q" type="search" value="{{ term }}" maxlength="100" placeholder="Supplies and projects in every collection" aria-label="Search all collections" {{ 'autofocus' if not term }}></div>
 <button class="btn">Search</button></form>
 <p class="muted small" style="margin:8px 0 20px">Covers names, colours, notes, locations and custom fields in all your collections, including ones shared with you. Use Label:value to search one field.</p>

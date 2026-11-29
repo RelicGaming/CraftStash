@@ -27,7 +27,7 @@
 <div class="form-actions"><button class="btn">Create type</button></div></form>
 {% endmacro %}
 {% if hexes %}<div class="strip lg">{% for h in hexes %}<i style="--c:{{ h }}"></i>{% endfor %}</div>{% endif %}
-{% if has_items %}<form class="inline" method="get"><div class="search"><svg class="i"><use href="#i-search"/></svg>
+{% if has_items %}<form class="inline" method="get" data-tour="pool-search"><div class="search"><svg class="i"><use href="#i-search"/></svg>
 <input name="q" value="{{ term }}" placeholder="Search supplies, or one field like {{ hint }}:value" aria-label="Search this collection"></div>
 <select name="sort" aria-label="Sort items" style="flex:none;width:auto">{% for k, l in (('name','Name'),('colour','Colour'),('low','Lowest stock'),('new','Newest')) %}<option value="{{ k }}" {{ 'selected' if sort == k }}>Sort: {{ l }}</option>{% endfor %}</select>
 <button class="btn">Search</button>{% if term %}<a class="btn secondary" href="{{ url_for('pool', pid=pool.id) }}">Clear</a>{% endif %}</form>
@@ -36,9 +36,9 @@
 {% for t, fl, rows in groups %}
 <details class="type" id="type-{{ t.id }}" open><summary><svg class="i chev"><use href="#i-chev-d"/></svg>
 <span class="type-title">{{ t.name }}</span><span class="pill">{{ t.unit }}</span><span class="muted small">{{ rows|length }} {{ 'item' if rows|length == 1 else 'items' }}</span><span class="type-gap"></span>
-{% if pool.can_edit %}<a class="btn sm" href="{{ url_for('item_new', tid=t.id) }}"><svg class="i"><use href="#i-plus"/></svg>Add item</a>
-<a class="btn secondary sm" href="{{ url_for('catalogue_add', tid=t.id) }}" aria-label="Add {{ t.name }} from a colour catalogue">From catalogue</a>
-<a class="btn secondary sm" href="{{ url_for('type_fields', tid=t.id) }}" aria-label="Edit {{ t.name }} type and fields">Edit type</a>{% endif %}</summary>
+{% if pool.can_edit %}<a class="btn sm" data-tour="add-item" href="{{ url_for('item_new', tid=t.id) }}"><svg class="i"><use href="#i-plus"/></svg>Add item</a>
+<a class="btn secondary sm" data-tour="from-catalogue" href="{{ url_for('catalogue_add', tid=t.id) }}" aria-label="Add {{ t.name }} from a colour catalogue">From catalogue</a>
+<a class="btn secondary sm" data-tour="edit-type" href="{{ url_for('type_fields', tid=t.id) }}" aria-label="Edit {{ t.name }} type and fields">Edit type</a>{% endif %}</summary>
 {% for i in rows %}{% set x = i.extra|fromjson %}
 <div class="item" id="item-{{ i.id }}"><span class="sw-tile{{ '' if i.hex else ' none' }}{{ ' photo' if i.photo }}" {% if i.hex %}style="--c:{{ i.hex }}"{% endif %}>{% if i.photo %}<img src="{{ url_for('photo', iid=i.id) }}" alt="" loading="lazy">{% if i.hex %}<span class="dot"></span>{% endif %}{% endif %}</span>
 <div>{% if pool.can_edit %}<a class="item-name" href="{{ url_for('item_edit', iid=i.id) }}">{{ i.name }}</a>{% else %}<span class="item-name">{{ i.name }}</span>{% endif %}
@@ -63,16 +63,16 @@
 <div class="item-price">{% if i.price is not none %}{{ i.price|money }}<small>per {{ t.unit }}</small>{% endif %}</div></div>
 {% else %}<div class="empty">{% if term %}Nothing in {{ t.name }} matches “{{ term }}”.{% else %}No {{ t.name|lower }} yet.{% if pool.can_edit %} <a href="{{ url_for('item_new', tid=t.id) }}">Add the first one</a> or <a href="{{ url_for('catalogue_add', tid=t.id) }}">pick from a colour catalogue</a>.{% endif %}{% endif %}</div>{% endfor %}
 </details>
-{% else %}{% if pool.can_edit %}<section class="panel stitch"><h2>Add your first material type</h2>
+{% else %}{% if pool.can_edit %}<section class="panel stitch" data-tour="new-type"><h2>Add your first material type</h2>
 <p class="muted">A material type is one kind of supply in this collection, like Yarn or Fabric. It sets the unit you count in and the details you record for each item.</p>
 {{ type_form(true) }}
 <p class="muted small" style="margin:16px 0 0">Already have a spreadsheet? <a href="{{ url_for('import_csv', pid=pool.id) }}">Import a CSV</a> instead.</p></section>
 {% else %}<div class="panel stitch"><h3>Nothing here yet</h3><p class="muted">{{ pool.owner }} hasn't added any supplies to this collection.</p></div>{% endif %}{% endfor %}
 
-{% if pool.can_edit and groups %}<details class="panel stitch add-type"><summary><svg class="i"><use href="#i-plus"/></svg><strong>Add another material type</strong></summary>
+{% if pool.can_edit and groups %}<details class="panel stitch add-type" data-tour="new-type"><summary><svg class="i"><use href="#i-plus"/></svg><strong>Add another material type</strong></summary>
 <div class="mt-12">{{ type_form(false) }}</div></details>{% endif %}
 
-{% if pool.can_edit %}<section class="panel" id="cover"><div class="panel-head"><h2>Cover picture</h2></div>
+{% if pool.can_edit %}<section class="panel" id="cover" data-tour="cover"><div class="panel-head"><h2>Cover picture</h2></div>
 {% if not pool.photo %}<p class="muted small m0">No cover yet. It shows on the Collections page and at the top of this page.</p>{% endif %}
 <form class="cover-form" method="post" action="{{ url_for('pool_cover_set', pid=pool.id) }}" enctype="multipart/form-data">{{ csrf }}
 <input type="file" name="photo" accept="image/*" required aria-label="{{ 'Replace the cover picture' if pool.photo else 'Add a cover picture' }}"><button class="btn secondary sm">{{ 'Replace' if pool.photo else 'Add cover' }}</button></form>
@@ -81,7 +81,7 @@
 <h2 class="section-title" id="settings">Collection settings</h2>
 <form class="panel" method="post" action="{{ url_for('update_pool', pid=pool.id) }}">{{ csrf }}<div class="panel-head"><h2>Name and craft</h2></div>
 <div class="inline"><input name="name" value="{{ pool.name }}" required maxlength="80" aria-label="Name"><input name="craft" value="{{ pool.craft }}" maxlength="80" placeholder="Craft (optional)" aria-label="Craft"><button class="btn secondary">Save</button></div></form>
-<section class="panel"><div class="panel-head"><h2>Sharing</h2></div>
+<section class="panel" data-tour="sharing"><div class="panel-head"><h2>Sharing</h2></div>
 {% for s in shares %}<div class="list-row"><span class="avatar" style="--h:{{ (s.id * 67) % 360 }}">{{ s.username[0]|upper }}</span><span class="grow"><strong>{{ s.username }}</strong></span>
 <span class="pill">{{ 'Can edit' if s.can_edit else 'View only' }}</span>
 <form method="post" action="{{ url_for('unshare_pool', pid=pool.id, user=s.id) }}">{{ csrf }}<button class="btn ghost danger sm">Remove</button></form></div>

@@ -279,3 +279,94 @@
   document.querySelectorAll('.menu-list a').forEach(a => a.addEventListener('click', () => { a.closest('details').open = false; }));
   document.querySelectorAll('details.menu').forEach(d => d.addEventListener('toggle', () => { if (d.open) menus().forEach(m => { if (m !== d) m.open = false; }); }));
 })();
+
+// ---------- guided tours (see tours.py): a spotlight on the real buttons, one note at a time ----------
+(() => {
+  const data = document.getElementById('tour-data');
+  if (!data) return;
+  let cfg; try { cfg = JSON.parse(data.dataset.json); } catch (e) { return; }
+  const visible = el => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
+  const find = sel => {                       // the first match that can be shown, opening a closed <details> around it
+    for (const el of document.querySelectorAll(sel)) {
+      if (visible(el)) return el;
+      const d = el.closest('details:not([open])');
+      if (d && !d.closest('.menu')) { d.open = true; if (visible(el)) { opened.push(d); return el; } d.open = false; }
+    }
+    return null;
+  };
+  let steps = [], i = 0, name = '', box, hole, card, opened = [], lastFocus = null;
+  const save = status => {
+    const f = new FormData(); f.append('name', name); f.append('status', status); f.append('_csrf', data.dataset.csrf);
+    fetch(data.dataset.url, {method: 'POST', body: f, credentials: 'same-origin'}).catch(() => {});
+  };
+  const end = status => {
+    if (!box) return;
+    box.remove(); box = null; opened.forEach(d => { d.open = false; }); opened = [];
+    window.removeEventListener('resize', place); window.removeEventListener('scroll', place, true);
+    document.removeEventListener('keydown', keys, true);
+    if (status) save(status);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+  const place = () => {
+    if (!box) return;
+    const st = steps[i], el = st.node;
+    const pad = 6, vw = innerWidth, vh = innerHeight;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      Object.assign(hole.style, {display: 'block', left: (r.left - pad) + 'px', top: (r.top - pad) + 'px', width: (r.width + 2 * pad) + 'px', height: (r.height + 2 * pad) + 'px'});
+      box.classList.remove('centre');
+      const cw = Math.min(360, vw - 32), ch = card.offsetHeight;
+      let top = r.bottom + 14; if (top + ch > vh - 12) top = r.top - ch - 14; if (top < 12) top = Math.max(12, vh - ch - 12);
+      const left = Math.min(Math.max(16, r.left + r.width / 2 - cw / 2), vw - cw - 16);
+      Object.assign(card.style, {left: left + 'px', top: top + 'px', width: cw + 'px'});
+    } else {
+      hole.style.display = 'none'; box.classList.add('centre'); Object.assign(card.style, {left: '', top: '', width: ''});
+    }
+  };
+  const show = n => {
+    i = n; const st = steps[i];
+    card.querySelector('.tour-title').textContent = st.title;
+    card.querySelector('.tour-text').textContent = st.text;
+    card.querySelector('.tour-count').textContent = `${i + 1} of ${steps.length}`;
+    card.querySelector('[data-t=back]').hidden = i === 0;
+    card.querySelector('[data-t=next]').textContent = i === steps.length - 1 ? 'Done' : 'Next';
+    if (st.node) st.node.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    place(); setTimeout(place, 350);
+    card.querySelector('[data-t=next]').focus({preventScroll: true});
+  };
+  const keys = e => {
+    if (!box) return;
+    if (e.key === 'Escape') { e.preventDefault(); end('later'); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); i < steps.length - 1 ? show(i + 1) : end('done'); }
+    else if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Tab') {                                   // keep focus inside the card
+      const f = [...card.querySelectorAll('button:not([hidden])')], k = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  };
+  const start = (list, tourName) => {
+    end(); name = tourName; lastFocus = document.activeElement;
+    steps = list.map(s => ({...s, node: s.el ? find(s.el) : null})).filter(s => !s.el || s.node);
+    if (!steps.length) return;
+    box = document.createElement('div'); box.className = 'tour';
+    box.innerHTML = '<div class="tour-shade"></div><div class="tour-hole"></div>' +
+      '<div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title"><button type="button" class="tour-x" data-t="close" aria-label="Close the tour">×</button>' +
+      '<p class="tour-count muted small"></p><h2 class="tour-title" id="tour-title"></h2><p class="tour-text" aria-live="polite"></p>' +
+      '<div class="tour-actions"><button type="button" class="btn ghost sm" data-t="never" hidden>Don\'t show again</button><span class="grow"></span>' +
+      '<button type="button" class="btn secondary sm" data-t="back">Back</button><button type="button" class="btn sm" data-t="next">Next</button></div></div>';
+    document.body.appendChild(box);
+    hole = box.querySelector('.tour-hole'); card = box.querySelector('.tour-card');
+    if (tourName === 'welcome') card.querySelector('[data-t=never]').hidden = false;
+    card.addEventListener('click', e => {
+      const t = e.target.closest('[data-t]'); if (!t) return;
+      ({close: () => end('later'), never: () => end('never'), back: () => show(i - 1),
+        next: () => (i < steps.length - 1 ? show(i + 1) : end('done'))})[t.dataset.t]();
+    });
+    box.querySelector('.tour-shade').addEventListener('click', () => end('later'));
+    window.addEventListener('resize', place); window.addEventListener('scroll', place, true);
+    document.addEventListener('keydown', keys, true);
+    show(0);
+  };
+  document.querySelectorAll('[data-tour-start]').forEach(b => b.addEventListener('click', () => start(cfg.page, cfg.pageName)));
+  if (cfg.auto === 'welcome') setTimeout(() => start(cfg.welcome, 'welcome'), 400);
+})();
