@@ -356,3 +356,4 @@ summary.who.current .avatar{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--
 
 @media print{.help-btn,.tour{display:none}}
 .help-btn+.me{margin-left:0}.tour [hidden]{display:none!important}
+.pool-cover{margin-bottom:18px}

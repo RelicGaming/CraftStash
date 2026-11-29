@@ -10,6 +10,9 @@ under [Versions and upgrades](README.md#versions-and-upgrades) in the README.
 - Guided tours: a welcome tour on a new account's first sign-in (back at each sign-in until finished or turned off),
   and a ? button on every page for a spotlight tour of that page. Existing accounts skip the welcome tour.
   Schema v12 adds `users.tours`.
+- Cover pictures for collections (#49): the owner and anyone with can-edit access can add, replace or remove one. It
+  shows on the Collections page and at the top of the collection, and counts towards the owner's storage limit.
+  Collections without one look as before.
 
 ## [1.0.0-rc.1] - 2026-11-28
 

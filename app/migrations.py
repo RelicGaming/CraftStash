@@ -61,6 +61,11 @@ def m_tours(c):   # v12: which tutorials each person has finished or turned off.
 
 STEPS = [m_fields, m_low, m_theme, m_active, m_photo, m_used, m_stale_reservations, m_project_dates, m_wishlist, m_link_import,
          m_patterns, m_tours]
+def m_collection_cover(c):   # v12: a collection's cover picture
+    add_col(c, "pools", "photo", "TEXT NOT NULL DEFAULT ''")
+
+STEPS = [m_fields, m_low, m_theme, m_active, m_photo, m_used, m_stale_reservations, m_project_dates, m_wishlist, m_link_import,
+         m_patterns, m_collection_cover]
 
 def statements(script):
     """Split a SQL script into single statements, so it can run inside one transaction (executescript would commit)."""
@@ -136,6 +141,11 @@ def s_tours(c):          # users.tours (see m_tours)
         c.execute("""UPDATE users SET tours='{"welcome": "done"}'""")
 
 SERVER_STEPS = [s_project_dates, s_link_import, s_tours]
+def s_collection_cover(c):   # pools.photo (see m_collection_cover)
+    if "photo" not in server_cols(c, "pools"):
+        c.execute("ALTER TABLE pools ADD COLUMN photo TEXT NOT NULL " + ("DEFAULT ''" if c.engine == "postgres" else "DEFAULT ('')"))
+
+SERVER_STEPS = [s_project_dates, s_link_import, s_collection_cover]
 
 def schema_file(engine):
     return (Path(__file__).parent / "schema" / f"{engine}.sql").read_text()
