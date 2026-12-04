@@ -6,6 +6,10 @@ under [Versions and upgrades](README.md#versions-and-upgrades) in the README.
 
 ## [Unreleased]
 
+## [1.0.0-rc.2] - 2026-12-05
+
+What changed since rc.1.
+
 ### Added
 - Cover pictures for collections (#49): the owner and anyone with can-edit access can add, replace or remove one. It
   shows on the Collections page and at the top of the collection, and counts towards the owner's storage limit.
@@ -18,6 +22,7 @@ under [Versions and upgrades](README.md#versions-and-upgrades) in the README.
 - A new logo: a yarn ball and a button on the indigo tile. It's in the top bar, the browser tab (as an SVG, with PNG fallbacks) and
   the icon people get when they install Craft Stash on a phone. The SVG is at `/static/logo.svg`, for things like a single
   sign-on provider's application icon.
+- Updated dependencies: `tzdata`, and the Docker build and metadata actions used by CI.
 
 ## [1.0.0-rc.1] - 2026-11-28
 
@@ -65,4 +70,5 @@ The first numbered release. Everything up to here, grouped by area.
   killed); the link fetcher refuses NAT64 and IPv4-compatible forms of private addresses and enforces its 20 second
   limit on slow sites; form return paths refuse tabs and newlines that browsers drop.
 
+[1.0.0-rc.2]: https://github.com/RelicGaming/CraftStash/releases/tag/v1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/RelicGaming/CraftStash/releases/tag/v1.0.0-rc.1
