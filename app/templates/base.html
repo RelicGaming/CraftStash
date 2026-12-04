@@ -2,10 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>{% block title %}Craft Stash{% endblock %}</title>
 <link rel="manifest" href="{{ url_for('manifest') }}"><meta name="theme-color" content="#3f46b8">
-<link rel="icon" type="image/png" href="{{ url_for('static', filename='icon-192.png') }}"><link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}"><link rel="icon" type="image/png" href="{{ url_for('static', filename='icon-192.png') }}"><link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"><script src="{{ url_for('static', filename='app.js') }}" defer></script>{% if theme_css %}<style>{{ theme_css }}</style>{% endif %}</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-logo" viewBox="0 0 24 24"><path d="M5 4h14M5 20h14M8 4v16M12 4v16M16 4v16"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
@@ -22,7 +21,7 @@
 {% if g.user %}{% set ep = request.endpoint or '' %}
 {% set section = 'collections' if ep in ('home','pool','item_new','item_edit','type_fields','activity','import_csv') else 'projects' if ep in ('projects','project','finish') else 'shopping' if ep in ('shopping','wishlist','wish_new','wish','wish_edit') else 'tools' if ep in ('tools','pattern_new','pattern') else ep if ep == 'search' else 'me' if ep in ('account','appearance','admin','selftest_page') else '' %}
 <header class="top"><div class="top-in">
-<a class="brand" href="{{ url_for('home') }}" aria-label="Craft Stash home"><span class="logo"><svg class="i"><use href="#i-logo"/></svg></span><span class="brand-text">Craft Stash</span></a>
+<a class="brand" href="{{ url_for('home') }}" aria-label="Craft Stash home"><img class="logo" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="30" height="30"><span class="brand-text">Craft Stash</span></a>
 <nav class="tabs" aria-label="Main">
 <a data-tour="nav-collections" href="{{ url_for('home') }}" {% if section == 'collections' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-box"/></svg><span>Collections</span></a>
 <a data-tour="nav-projects" href="{{ url_for('projects') }}" {% if section == 'projects' %}aria-current="page"{% endif %}><svg class="i"><use href="#i-file"/></svg><span>Projects</span></a>

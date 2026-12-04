@@ -14,6 +14,11 @@ under [Versions and upgrades](README.md#versions-and-upgrades) in the README.
   and a ? button on every page for a spotlight tour of that page. Existing accounts skip the welcome tour.
   Schema v13 adds `users.tours`.
 
+### Changed
+- A new logo: a yarn ball and a button on the indigo tile. It's in the top bar, the browser tab (as an SVG, with PNG fallbacks) and
+  the icon people get when they install Craft Stash on a phone. The SVG is at `/static/logo.svg`, for things like a single
+  sign-on provider's application icon.
+
 ## [1.0.0-rc.1] - 2026-11-28
 
 The first numbered release. Everything up to here, grouped by area.

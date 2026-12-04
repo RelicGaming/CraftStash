@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Craft Stash">
+  <title>Craft Stash</title>
+  <defs><clipPath id="ball"><circle cx="200" cy="272" r="118"/></clipPath></defs>
+  <rect width="512" height="512" rx="112" fill="#3f46b8"/>
+  <rect x="26" y="26" width="460" height="460" rx="88" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 22"/>
+  <!-- yarn ball -->
+  <circle cx="200" cy="272" r="118" fill="#ff6b81"/>
+  <g clip-path="url(#ball)" fill="none" stroke="#ffd0d8" stroke-width="16" stroke-linecap="round">
+    <path d="M60 260C130 300 230 230 320 140"/>
+    <path d="M60 340C160 380 280 290 360 200"/>
+    <path d="M110 410C210 430 320 360 380 280"/>
+    <path d="M90 190C150 210 220 160 270 100"/>
+  </g>
+  <!-- button -->
+  <circle cx="352" cy="158" r="76" fill="#ffd23f"/>
+  <circle cx="352" cy="158" r="56" fill="none" stroke="#f0a800" stroke-width="8"/>
+  <g fill="#3f46b8"><circle cx="333" cy="139" r="9"/><circle cx="371" cy="139" r="9"/><circle cx="333" cy="177" r="9"/><circle cx="371" cy="177" r="9"/></g>
+  <path d="M333 139L371 177M371 139L333 177" stroke="#2ec4b6" stroke-width="9" stroke-linecap="round"/>
+  <!-- thread from the ball, ending in stitches -->
+  <path d="M290 350C330 420 380 430 430 396" fill="none" stroke="#2ec4b6" stroke-width="20" stroke-linecap="round"/>
+  <path d="M446 384l18-12M470 366l12-8" fill="none" stroke="#2ec4b6" stroke-width="16" stroke-linecap="round"/>
+</svg>
